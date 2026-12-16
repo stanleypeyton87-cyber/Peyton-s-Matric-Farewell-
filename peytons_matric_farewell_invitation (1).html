@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#454936">
+<title>Peyton's Matric Farewell</title>
+<style>
+:root{
+  --olive:#4b5039; --olive-dark:#343a2b; --cream:#f5f0e6;
+  --paper:#fffdf7; --blush:#d9b8ad; --burgundy:#702f3c; --ink:#35372d;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100svh; display:grid; place-items:center; overflow-x:hidden;
+  color:var(--ink); font-family:Georgia,"Times New Roman",serif;
+  background:radial-gradient(ellipse at 50% 25%,#77795f 0,#4b5039 48%,#303628 100%);
+  padding:24px 16px;
+}
+.scene{width:min(100%,430px); text-align:center}
+.eyebrow{color:#e8dfcf;letter-spacing:.28em;text-transform:uppercase;font:10px/1.6 Arial,sans-serif;margin:0 0 20px}
+h1{font-size:clamp(27px,8vw,39px);font-weight:400;letter-spacing:.04em;color:#fffaf0;margin:0 0 9px}
+.intro{font:13px/1.6 Arial,sans-serif;color:#e5ddce;margin:0 0 29px}
+.envelope-wrap{position:relative;width:min(100%,350px);height:238px;margin:0 auto 22px;perspective:1100px;filter:drop-shadow(0 20px 22px #171b1680)}
+.envelope{position:absolute;inset:25px 0 0;background:#e8dfcc;border-radius:5px;overflow:visible}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#f5efdf,#d8ceb9);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:3}
+.flap{position:absolute;inset:0 0 auto;height:58%;background:#d4c8b1;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s cubic-bezier(.2,.7,.2,1);z-index:5;backface-visibility:hidden}
+.letter{position:absolute;left:7%;width:86%;height:185px;top:8px;background:var(--paper);padding:22px 14px 12px;z-index:2;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),z-index 0s .5s;border:1px solid #e7ddcc}
+.letter .small{font:9px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--olive)}
+.letter .name{font-size:25px;color:var(--burgundy);margin:9px 0 6px}
+.letter .rule{height:1px;background:#c9b99e;width:58%;margin:10px auto}
+.letter .details{font:11px/1.7 Arial,sans-serif;letter-spacing:.04em}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .letter{transform:translateY(-112px);z-index:6;transition-delay:.25s}
+.seal{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#934c58,var(--burgundy) 65%,#4c1e29);border:3px solid #9c6670;box-shadow:0 3px 8px #33251c66,inset 0 0 0 2px #6d2c38;z-index:8;color:#f1d9d5;font-size:27px;display:grid;place-items:center;cursor:pointer;transition:opacity .3s,transform .5s}
+.envelope.open .seal{opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.6)}
+.front{position:absolute;inset:0;background:linear-gradient(30deg,#d8ceb9,#f0e8d8);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:4;pointer-events:none}
+.tap{color:#f4eadc;font:11px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 28px}
+.hint{color:#d8d0c2;font:11px/1.6 Arial,sans-serif;margin:0 auto;max-width:300px}
+.invite-info{opacity:0;transform:translateY(12px);transition:opacity .8s,transform .8s;pointer-events:none;margin:18px auto 0;background:#f8f3e9;border:1px solid #c9b99e;padding:25px 22px;max-width:350px;box-shadow:0 12px 30px #171b1640}
+.invite-info.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.invite-info .kicker{font:9px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--olive)}
+.invite-info h2{font-size:28px;font-weight:400;color:var(--burgundy);margin:10px 0}
+.invite-info .line{height:1px;background:#c9b99e;width:60%;margin:13px auto}
+.invite-info p{font:13px/1.8 Arial,sans-serif;margin:5px 0}
+.invite-info .address{margin-top:10px}
+.map{display:inline-block;margin-top:14px;color:var(--burgundy);font:11px Arial,sans-serif;letter-spacing:.08em;text-decoration:none;border-bottom:1px solid #b88d91;padding-bottom:3px}
+.footer{font:10px Arial,sans-serif;color:#d8d0c2;letter-spacing:.08em;margin-top:24px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="scene">
+  <p class="eyebrow">A special celebration</p>
+  <h1>Peyton's Matric Farewell</h1>
+  <p class="intro">An evening to celebrate a beautiful milestone</p>
+
+  <div class="envelope-wrap" aria-label="Interactive invitation envelope">
+    <div class="envelope" id="envelope">
+      <div class="letter" aria-hidden="true">
+        <div class="small">You are invited</div>
+        <div class="name">Peyton</div>
+        <div class="rule"></div>
+        <div class="details">MAT​RIC FAREWELL · 12 DECEMBER</div>
+      </div>
+      <div class="flap"></div>
+      <div class="front"></div>
+      <button class="seal" id="openButton" aria-label="Open invitation" title="Open invitation">♥</button>
+    </div>
+  </div>
+  <p class="tap" id="tapText">Tap the wax seal to open</p>
+
+  <section class="invite-info" id="inviteInfo" aria-live="polite">
+    <div class="kicker">You are warmly invited to celebrate</div>
+    <h2>Peyton's Matric Farewell</h2>
+    <div class="line"></div>
+    <p><strong>Sunday, 12 December 2027</strong></p>
+    <p>1:00 PM</p>
+    <div class="line"></div>
+    <p class="address"><strong>84 Geduld Crescent</strong><br>Ennerdale</p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=84+Geduld+Crescent%2C+Ennerdale%2C+South+Africa" target="_blank" rel="noopener">VIEW LOCATION ↗</a>
+  </section>
+  <p class="hint" id="hintText">A little invitation, sealed with love.</p>
+  <div class="footer">OLIVE · IVORY · BLUSH · BURGUNDY</div>
+</main>
+<script>
+const envelope=document.getElementById('envelope');
+const button=document.getElementById('openButton');
+const info=document.getElementById('inviteInfo');
+const tap=document.getElementById('tapText');
+const hint=document.getElementById('hintText');
+button.addEventListener('click',()=>{
+  envelope.classList.add('open');
+  tap.textContent='Your invitation';
+  hint.textContent='A special day, made even more special with you there.';
+  window.setTimeout(()=>info.classList.add('visible'),650);
+});
+</script>
+</body>
+</html>
